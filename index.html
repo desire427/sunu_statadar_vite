@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sunu-Idée UI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "#0b1220",
+            card: "#111a2e",
+            stroke: "#26324a",
+            green: "#00e676"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#0b1220] text-white font-sans">
+
+<!-- NAV -->
+<div class="sticky top-0 z-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-4 sm:px-6 py-4 border-b border-[#26324a] bg-[#0b1220] shadow-md backdrop-blur-md">
+  <div class="flex items-center gap-2">
+    <div class="w-10 h-10 rounded-lg flex items-center justify-center">
+        <img src="./src/assets/image.png" class="w-full h-full object-contain">
+    </div>
+    <h1 class="font-bold">Sunu-Idée</h1>
+  </div>
+  <div class="px-3 py-1 rounded-full bg-[#111a2e] border border-[#26324a] text-sm" id="User">
+    Anonyme #492
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+  <!-- LEFT -->
+  <div class="lg:col-span-8 space-y-6">
+
+    <!-- HERO -->
+    <div class="bg-[#111a2e] border border-[#26324a] rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <span class="text-xs px-2 py-1 bg-green/10 text-green rounded-full">Promo P9</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-3">
+          Vos idées construisent <br>
+          <span class="text-green">l'avenir de la promo</span>
+        </h2>
+        <p class="text-gray-400 text-sm mt-2">Boîte à idées anonyme et collaborative</p>
+      </div>
+      <div class="w-45 h-28 sm:w-28 sm:h-28 hidden md:flex items-center justify-center">
+        <img src="./src/assets/image.png" class="object-contain rounded">
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-[#111a2e] border border-[#26324a] p-4 rounded-xl">
+        <h3 class="text-2xl font-bold" id="Total_idee">0</h3>
+        <p class="text-gray-400 text-xs">Total idées</p>
+      </div>
+      <div class="bg-[#111a2e] border border-[#26324a] p-4 rounded-xl">
+        <h3 class="font-bold">4</h3>
+        <p class="text-gray-400 text-xs">Total categories</p>
+      </div>
+      <div class="bg-[#111a2e] border border-[#26324a] p-4 rounded-xl">
+        <h3 class="font-bold" id="dernierAction">Il y a 2h</h3>
+        <p class="text-gray-400 text-xs">Dernière idée</p>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input class="flex-1 bg-[#111a2e] border border-[#26324a] px-4 py-2 rounded-xl w-full"
+        placeholder="Rechercher une idée..." id="Rechercher"/>
+
+      <div class="flex gap-2 flex-wrap" id="filtre">
+        <button class="btn-filtre bg-green text-black font-bold px-4 rounded-xl" data-categorie="tout">Toutes</button>
+        <button class="btn-filtre bg-[#111a2e] border border-[#26324a] px-4 rounded-xl" data-categorie="pedagogie">Pédagogie</button>
+        <button class="btn-filtre bg-[#111a2e] border border-[#26324a] px-4 rounded-xl" data-categorie="evenement">Événement</button>
+        <button class="btn-filtre bg-[#111a2e] border border-[#26324a] px-4 rounded-xl" data-categorie="amelioration">Amelioration</button>
+        <button class="btn-filtre bg-[#111a2e] border border-[#26324a] px-4 rounded-xl" data-categorie="vie-de-campus">Campus</button>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="card">
+      <!-- Les cartes s'affichent ici -->
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="lg:col-span-4">
+    <form class="bg-[#111a2e] border border-[#26324a] rounded-2xl p-5 space-y-4 lg:sticky lg:top-6" method="post" id="form">
+      <h2 class="font-bold text-lg">Nouvelle idée</h2>
+
+      <div>
+        <label class="text-sm text-gray-300">Titre</label>
+        <input type="text" name="titre"
+          class="w-full mt-1 bg-[#0b1220] border border-[#26324a] p-3 rounded-lg focus:outline-none focus:border-green"
+          placeholder="Titre de l'idée" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-300">Description</label>
+        <textarea name="description" rows="4"
+          class="w-full mt-1 bg-[#0b1220] border border-[#26324a] p-3 rounded-lg focus:outline-none focus:border-green resize-none"
+          placeholder="Décris ton idée..."></textarea>
+      </div>
+
+      <button id="btnPublier" type="submit"
+        class="w-full bg-green text-black font-bold py-3 rounded-lg hover:opacity-90 transition">
+        Publier
+      </button>
+    </form>
+  </div>
+
+</div>
+
+<!-- MODAL SUPPRESSION -->
+<dialog id="dialog" class="bg-transparent backdrop:bg-black/50 rounded-xl w-full max-w-lg">
+  <div class="bg-[#111a2e] border border-[#26324a] rounded-2xl p-5 text-white">
+    <h3 class="text-lg font-bold mb-2">Supprimer une idée</h3>
+    <p class="text-gray-400 text-sm mb-4">Es-tu sûr de vouloir supprimer cette idée ? Cette action est irréversible.</p>
+    <div class="flex gap-2">
+      <button type="button" onclick="confirmDelete()"
+        class="flex-1 bg-red-500 text-white font-bold py-3 rounded-lg hover:bg-red-400 transition">
+        Supprimer
+      </button>
+      <button type="button" onclick="cancelDelete()"
+        class="flex-1 bg-gray-700 text-white font-bold py-3 rounded-lg hover:bg-gray-600 transition">
+        Annuler
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- MODAL MODIFICATION -->
+<dialog id="editDialog" class="bg-transparent backdrop:bg-black/50 rounded-xl">
+  <div class="bg-[#111a2e] border border-[#26324a] rounded-2xl p-5 w-[95%] sm:w-[500px] mx-auto text-white max-h-[90vh] overflow-y-auto">
+    <h2 class="font-bold text-lg mb-4">Modifier idée</h2>
+    <form id="editForm" class="space-y-4">
+      <input type="hidden" id="editId">
+      
+      <div>
+        <label class="text-sm text-gray-300">Titre</label>
+        <input type="text" id="editTitre"
+          class="w-full mt-1 bg-[#0b1220] border border-[#26324a] p-3 rounded-lg focus:outline-none focus:border-green" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-300">Catégorie</label>
+        <select id="editCategorie"
+          class="w-full mt-1 bg-[#0b1220] border border-[#26324a] p-3 rounded-lg focus:outline-none focus:border-green">
+          <option value="pedagogie">Pédagogie</option>
+          <option value="evenement">Événement</option>
+          <option value="amelioration">Amélioration technique</option>
+          <option value="vie-de-campus">Vie de campus</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-300">Description</label>
+        <textarea id="editDescription" rows="4"
+          class="w-full mt-1 bg-[#0b1220] border border-[#26324a] p-3 rounded-lg focus:outline-none focus:border-green resize-none"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="submit"
+          class="flex-1 bg-green text-black font-bold py-3 rounded-lg hover:opacity-90 transition">
+          Sauvegarder
+        </button>
+        <button type="button" onclick="closeEditModal()"
+          class="flex-1 bg-gray-700 text-white font-bold py-3 rounded-lg hover:bg-gray-600 transition">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+  <script src="./src/main.js" type="module"></script>
+
+</body>
+</html>
